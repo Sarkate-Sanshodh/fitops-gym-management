@@ -17,7 +17,7 @@ export class User {
     id: number;
 
     @Column()
-    name: string;
+    name!: string;
 
     @Column()
     email: string;
@@ -27,6 +27,7 @@ export class User {
 
     @Column({ type: 'varchar', nullable: true })
     phone: string;
+
 
     @Column({ type: 'enum', enum: UserRole, default: UserRole.MEMBER })
     role: UserRole;
@@ -53,4 +54,15 @@ export class User {
 
   @OneToMany(() => Attendance, (attendance) => attendance.user)
   attendanceRecords: Attendance[];
+
+
+  @Column({ type: 'boolean', default: false }) // Users start unverified
+  isVerified: boolean;
+
+  @Column({ type: 'varchar', nullable: true })
+  otp: string | null;
+
+  @Column({ type: 'timestamp', nullable: true })
+  otpExpiresAt: Date | null;
+
 }

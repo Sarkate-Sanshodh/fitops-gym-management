@@ -1,12 +1,18 @@
-import { Entity, PrimaryGeneratedColumn, Column, CreateDateColumn, UpdateDateColumn, ManyToOne } from 'typeorm';
+import {
+  Entity,
+  PrimaryGeneratedColumn,
+  Column,
+  CreateDateColumn,
+  UpdateDateColumn,
+  ManyToOne,
+} from 'typeorm';
 import { User } from '../../user/entity/user.entity';
 import { Subscription } from '../../subscription/entity/subscription.entity';
 
 export enum PaymentMethod {
-    CASH = 'CASH',
-    UPI = 'UPI',
-    CARD = 'CARD',
-
+  CASH = 'CASH',
+  UPI = 'UPI',
+  CARD = 'CARD',
 }
 
 export enum PaymentStatus {
@@ -15,22 +21,23 @@ export enum PaymentStatus {
   FAILED = 'FAILED',
 }
 
-
 @Entity('payments')
 export class Payment {
   @PrimaryGeneratedColumn('uuid')
-  id: string;
+  id!: string;
 
   @ManyToOne(() => User, (user) => user.payments)
-  user:User;
+  user!: User;
 
-  @ManyToOne(()=> Subscription, (subscription) => subscription.payments , { nullable: true })
-  subscription:Subscription;
+  @ManyToOne(() => Subscription, (subscription) => subscription.payments, {
+    nullable: true,
+  })
+  subscription!: Subscription;
 
   @Column({ type: 'decimal', precision: 10, scale: 2 })
-  amount: number;
+  amount!: number;
 
- @Column({
+  @Column({
     type: 'enum',
     enum: PaymentMethod,
   })
@@ -42,6 +49,4 @@ export class Payment {
     default: PaymentStatus.PENDING,
   })
   status: PaymentStatus;
-
-  
 }

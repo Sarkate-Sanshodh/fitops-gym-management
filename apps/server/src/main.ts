@@ -2,6 +2,7 @@
 import { NestFactory } from '@nestjs/core';
 import { NestExpressApplication } from '@nestjs/platform-express';
 import { AppModule } from './app.module';
+import { ValidationPipe } from '@nestjs/common';
 
 async function bootstrap() {
   const app = await NestFactory.create<NestExpressApplication>(AppModule);
@@ -11,6 +12,13 @@ async function bootstrap() {
     origin: process.env.FRONTEND_URL || 'http://localhost:3000',
     credentials: true,
   });
+
+  // Enable Global DTO Validation
+  app.useGlobalPipes(new ValidationPipe({
+    whitelist: true, // Automatically strips any extra data the user sends that isn't in the DTO
+    forbidNonWhitelisted: true, // Throws an error if they try to send extra sneaky data
+    transform: true, // Automatically transforms payloads to be objects typed according to their DTO classes
+  }));
 
   await app.listen(process.env.PORT || 8000);
   console.log(

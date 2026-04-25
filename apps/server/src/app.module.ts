@@ -8,6 +8,8 @@ import { MemberModule } from './member/member.module';
 import { SubscriptionModule } from './subscription/subscription.module';
 import { PaymentModule } from './payment/payment.module';
 import { AttendanceModule } from './attendance/attendance.module';
+import { AuthModule } from './auth/auth.module';
+import { MailModule } from './mail/mail.module';
 
 @Module({
   imports: [
@@ -36,6 +38,8 @@ import { AttendanceModule } from './attendance/attendance.module';
     SubscriptionModule,
     PaymentModule,
     AttendanceModule,
+    AuthModule,
+    MailModule,
   ],
 })
 export class AppModule {}
